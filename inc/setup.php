@@ -190,8 +190,8 @@ function reactpress_blog_query_loop_paged( $query_vars, $block ) {
 	$inherit = true;
 	if ( isset( $block->context['query']['inherit'] ) ) {
 		$inherit = (bool) $block->context['query']['inherit'];
-	} elseif ( isset( $block->attrs['query']['inherit'] ) ) {
-		$inherit = (bool) $block->attrs['query']['inherit'];
+	} elseif ( isset( $block->attributes['query']['inherit'] ) ) {
+		$inherit = (bool) $block->attributes['query']['inherit'];
 	}
 	if ( $inherit ) {
 		return $query_vars;

@@ -16,7 +16,7 @@ msgstr ""
 "X-Domain: reactpress-blog\n"
 
 #. translators: %s: site title
-#: inc/render.php:272
+#: inc/render.php:273
 msgid "%s — Powered by WordPress"
 msgstr "%s — Sử dụng WordPress"
 
@@ -25,12 +25,12 @@ msgstr "%s — Sử dụng WordPress"
 msgid "%s ago"
 msgstr "%s trước"
 
-#: inc/render.php:282
-#: inc/render.php:304
+#: inc/render.php:283
+#: inc/render.php:305
 msgid "About"
 msgstr "Giới thiệu"
 
-#: inc/render.php:234
+#: inc/render.php:235
 msgid "All"
 msgstr "Tất cả"
 
@@ -46,11 +46,11 @@ msgstr "Về đầu trang"
 msgid "Background color"
 msgstr "Màu nền"
 
-#: inc/render.php:230
+#: inc/render.php:231
 msgid "Categories"
 msgstr "Chuyên mục"
 
-#: inc/render.php:104
+#: inc/render.php:105
 msgid "Close search"
 msgstr "Đóng tìm kiếm"
 
@@ -62,8 +62,8 @@ msgstr "Màu sắc"
 msgid "Comment posted."
 msgstr "Đã đăng bình luận."
 
-#: inc/render.php:494
-#: inc/render.php:713
+#: inc/render.php:495
+#: inc/render.php:714
 msgid "Comments"
 msgstr "Bình luận"
 
@@ -84,7 +84,7 @@ msgid "Footer / About HTML"
 msgstr "Mã HTML cho chân trang / mục Giới thiệu"
 
 #: inc/render.php:41
-#: inc/render.php:347
+#: inc/render.php:348
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -113,7 +113,7 @@ msgid "Load more"
 msgstr "Tải thêm"
 
 #: inc/enqueue.php:89
-#: inc/render.php:637
+#: inc/render.php:638
 msgid "Loading more…"
 msgstr "Đang tải thêm…"
 
@@ -121,18 +121,18 @@ msgstr "Đang tải thêm…"
 msgid "Login"
 msgstr "Đăng nhập"
 
-#: inc/render.php:587
-#: inc/render.php:603
+#: inc/render.php:588
+#: inc/render.php:604
 msgid "Next Page"
 msgstr "Trang tiếp theo"
 
 #: inc/enqueue.php:83
-#: inc/render.php:183
+#: inc/render.php:184
 msgid "Next slide"
 msgstr "Trang chiếu tiếp theo"
 
 #: inc/enqueue.php:91
-#: inc/render.php:641
+#: inc/render.php:642
 msgid "No more posts"
 msgstr "Không còn bài viết nào nữa"
 
@@ -141,12 +141,12 @@ msgstr "Không còn bài viết nào nữa"
 msgid "No posts found."
 msgstr "Không tìm thấy bài viết nào."
 
-#: inc/render.php:142
-#: inc/render.php:402
+#: inc/render.php:143
+#: inc/render.php:403
 msgid "No posts yet."
 msgstr "Chưa có bài viết nào."
 
-#: inc/render.php:468
+#: inc/render.php:469
 msgid "No tags yet."
 msgstr "Chưa có thẻ nào."
 
@@ -158,7 +158,7 @@ msgstr "Không tìm thấy trang"
 msgid "Posting…"
 msgstr "Đang gửi bình luận…"
 
-#: inc/render.php:593
+#: inc/render.php:594
 msgid "Posts"
 msgstr "Bài viết"
 
@@ -166,13 +166,13 @@ msgstr "Bài viết"
 msgid "Posts loaded per page"
 msgstr "Số bài viết được tải trên mỗi trang"
 
-#: inc/render.php:586
-#: inc/render.php:602
+#: inc/render.php:587
+#: inc/render.php:603
 msgid "Previous Page"
 msgstr "Trang trước"
 
 #: inc/enqueue.php:82
-#: inc/render.php:180
+#: inc/render.php:181
 msgid "Previous slide"
 msgstr "Trang chiếu trước"
 
@@ -193,12 +193,12 @@ msgstr "Trình đơn chính"
 msgid "ReactPress Blog"
 msgstr "ReactPress Blog"
 
-#: inc/render.php:150
-#: inc/render.php:186
+#: inc/render.php:151
+#: inc/render.php:187
 msgid "Recommended readings"
 msgstr "Bài viết đề xuất"
 
-#: inc/render.php:381
+#: inc/render.php:382
 msgid "Recommended Readings"
 msgstr "Bài viết đề xuất"
 
@@ -206,13 +206,13 @@ msgstr "Bài viết đề xuất"
 msgid "Register"
 msgstr "Đăng ký"
 
-#: inc/render.php:340
+#: inc/render.php:341
 msgid "RSS Feed"
 msgstr "Nguồn cấp RSS"
 
 #: inc/enqueue.php:86
 #: inc/render.php:29
-#: inc/render.php:103
+#: inc/render.php:104
 msgid "Search"
 msgstr "Tìm kiếm"
 
@@ -220,7 +220,7 @@ msgstr "Tìm kiếm"
 msgid "Search articles…"
 msgstr "Tìm kiếm bài viết…"
 
-#: inc/render.php:109
+#: inc/render.php:110
 msgid "Search for:"
 msgstr "Tìm kiếm:"
 
@@ -240,11 +240,11 @@ msgstr "Hiển thị dưới mục Giới thiệu ở chân trang và thanh bên
 msgid "Sidebar width (rem)"
 msgstr "Chiều rộng thanh bên (rem)"
 
-#: inc/render.php:188
+#: inc/render.php:189
 msgid "Slide %1$d of %2$d"
 msgstr "Trang chiếu %1$d trên %2$d"
 
-#: inc/render.php:122
+#: inc/render.php:123
 msgid "Submit search"
 msgstr "Thực hiện tìm kiếm"
 
@@ -264,8 +264,8 @@ msgstr "Chuyển sang giao diện tối"
 msgid "Switch to light theme"
 msgstr "Chuyển sang giao diện sáng"
 
-#: inc/render.php:435
-#: inc/render.php:449
+#: inc/render.php:436
+#: inc/render.php:450
 msgid "Tags"
 msgstr "Thẻ"
 
@@ -277,7 +277,7 @@ msgstr "Màu chữ"
 msgid "The page you are looking for does not exist or has been moved."
 msgstr "Trang bạn đang tìm không tồn tại hoặc đã được chuyển sang địa chỉ khác."
 
-#: inc/render.php:273
+#: inc/render.php:274
 msgid "This site"
 msgstr "Trang web này"
 

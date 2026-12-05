@@ -32,8 +32,6 @@ rsync -a \
 	--exclude 'README.md' \
 	--exclude 'SUBMIT.md' \
 	--exclude '.gitignore' \
-	--exclude 'bin/' \
-	--exclude 'assets/js/blocks-editor.js' \
 	"$REPO_ROOT/" "$STAGE_THEME/"
 
 (
@@ -46,9 +44,9 @@ LISTING="$(unzip -l "$ZIP")"
 echo "$LISTING" | head -n 40
 echo
 echo "Sanity checks:"
-if echo "$LISTING" | grep -E '\.sh$|blocks-editor\.js|/bin/|SUBMIT\.md|/\.gitignore$' >/dev/null; then
+if echo "$LISTING" | grep -E '\.sh$|SUBMIT\.md|/\.gitignore$' >/dev/null; then
 	echo "ERROR: package still contains shell scripts, docs, or excluded paths" >&2
-	echo "$LISTING" | grep -E '\.sh$|blocks-editor\.js|/bin/|SUBMIT\.md|/\.gitignore$' || true
+	echo "$LISTING" | grep -E '\.sh$|SUBMIT\.md|/\.gitignore$' || true
 	exit 1
 fi
 if ! echo "$LISTING" | grep -F "${THEME_NAME}/inc/setup.php" >/dev/null; then

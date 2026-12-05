@@ -62,6 +62,9 @@ The home and archive feeds load the next page of posts automatically as you scro
 = 1.3.14 =
 * Rename the theme to ReactPress Blog (WordPress.org does not allow Theme or WordPress in the theme name).
 * Trap keyboard focus inside the search modal while it is open (Tab / Shift+Tab).
+* Ship compiled Vietnamese translations (vi.mo) and refresh zh_CN.mo metadata.
+* Fix classic pagination fallback on static front pages (use WP_Block attributes instead of an invalid attrs property).
+* Refresh translation catalog source-line references and remove stale packaging rules.
 
 = 1.3.13 =
 * Register navigation, wide alignment, HTML5, and threaded comments to match the theme tags.

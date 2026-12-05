@@ -16,7 +16,7 @@ msgstr ""
 "X-Domain: reactpress-blog\n"
 
 #. translators: %s: site title
-#: inc/render.php:272
+#: inc/render.php:273
 msgid "%s — Powered by WordPress"
 msgstr "%s — 由 WordPress 驱动"
 
@@ -25,12 +25,12 @@ msgstr "%s — 由 WordPress 驱动"
 msgid "%s ago"
 msgstr "%s前"
 
-#: inc/render.php:282
-#: inc/render.php:304
+#: inc/render.php:283
+#: inc/render.php:305
 msgid "About"
 msgstr "关于"
 
-#: inc/render.php:234
+#: inc/render.php:235
 msgid "All"
 msgstr "全部"
 
@@ -46,11 +46,11 @@ msgstr "回到顶部"
 msgid "Background color"
 msgstr "背景色"
 
-#: inc/render.php:230
+#: inc/render.php:231
 msgid "Categories"
 msgstr "分类"
 
-#: inc/render.php:104
+#: inc/render.php:105
 msgid "Close search"
 msgstr "关闭搜索"
 
@@ -62,8 +62,8 @@ msgstr "颜色"
 msgid "Comment posted."
 msgstr "评论已发布。"
 
-#: inc/render.php:494
-#: inc/render.php:713
+#: inc/render.php:495
+#: inc/render.php:714
 msgid "Comments"
 msgstr "评论"
 
@@ -84,7 +84,7 @@ msgid "Footer / About HTML"
 msgstr "页脚 / 关于 HTML"
 
 #: inc/render.php:41
-#: inc/render.php:347
+#: inc/render.php:348
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -113,7 +113,7 @@ msgid "Load more"
 msgstr "加载更多"
 
 #: inc/enqueue.php:89
-#: inc/render.php:637
+#: inc/render.php:638
 msgid "Loading more…"
 msgstr "正在加载更多…"
 
@@ -121,18 +121,18 @@ msgstr "正在加载更多…"
 msgid "Login"
 msgstr "登录"
 
-#: inc/render.php:587
-#: inc/render.php:603
+#: inc/render.php:588
+#: inc/render.php:604
 msgid "Next Page"
 msgstr "下一页"
 
 #: inc/enqueue.php:83
-#: inc/render.php:183
+#: inc/render.php:184
 msgid "Next slide"
 msgstr "下一张"
 
 #: inc/enqueue.php:91
-#: inc/render.php:641
+#: inc/render.php:642
 msgid "No more posts"
 msgstr "没有更多文章了"
 
@@ -141,12 +141,12 @@ msgstr "没有更多文章了"
 msgid "No posts found."
 msgstr "未找到文章。"
 
-#: inc/render.php:142
-#: inc/render.php:402
+#: inc/render.php:143
+#: inc/render.php:403
 msgid "No posts yet."
 msgstr "还没有文章。"
 
-#: inc/render.php:468
+#: inc/render.php:469
 msgid "No tags yet."
 msgstr "还没有标签。"
 
@@ -158,7 +158,7 @@ msgstr "页面未找到"
 msgid "Posting…"
 msgstr "发布中…"
 
-#: inc/render.php:593
+#: inc/render.php:594
 msgid "Posts"
 msgstr "文章"
 
@@ -166,13 +166,13 @@ msgstr "文章"
 msgid "Posts loaded per page"
 msgstr "每页文章数"
 
-#: inc/render.php:586
-#: inc/render.php:602
+#: inc/render.php:587
+#: inc/render.php:603
 msgid "Previous Page"
 msgstr "上一页"
 
 #: inc/enqueue.php:82
-#: inc/render.php:180
+#: inc/render.php:181
 msgid "Previous slide"
 msgstr "上一张"
 
@@ -193,12 +193,12 @@ msgstr "主菜单"
 msgid "ReactPress Blog"
 msgstr "ReactPress Blog"
 
-#: inc/render.php:150
-#: inc/render.php:186
+#: inc/render.php:151
+#: inc/render.php:187
 msgid "Recommended readings"
 msgstr "推荐阅读"
 
-#: inc/render.php:381
+#: inc/render.php:382
 msgid "Recommended Readings"
 msgstr "推荐阅读"
 
@@ -206,13 +206,13 @@ msgstr "推荐阅读"
 msgid "Register"
 msgstr "注册"
 
-#: inc/render.php:340
+#: inc/render.php:341
 msgid "RSS Feed"
 msgstr "RSS 订阅"
 
 #: inc/enqueue.php:86
 #: inc/render.php:29
-#: inc/render.php:103
+#: inc/render.php:104
 msgid "Search"
 msgstr "搜索"
 
@@ -220,7 +220,7 @@ msgstr "搜索"
 msgid "Search articles…"
 msgstr "搜索文章…"
 
-#: inc/render.php:109
+#: inc/render.php:110
 msgid "Search for:"
 msgstr "搜索："
 
@@ -240,11 +240,11 @@ msgstr "显示在页脚和侧边栏的「关于」下方。留空则使用站点
 msgid "Sidebar width (rem)"
 msgstr "侧边栏宽度（rem）"
 
-#: inc/render.php:188
+#: inc/render.php:189
 msgid "Slide %1$d of %2$d"
 msgstr "第 %1$d 张，共 %2$d 张"
 
-#: inc/render.php:122
+#: inc/render.php:123
 msgid "Submit search"
 msgstr "提交搜索"
 
@@ -264,8 +264,8 @@ msgstr "切换到深色主题"
 msgid "Switch to light theme"
 msgstr "切换到浅色主题"
 
-#: inc/render.php:435
-#: inc/render.php:449
+#: inc/render.php:436
+#: inc/render.php:450
 msgid "Tags"
 msgstr "标签"
 
@@ -277,7 +277,7 @@ msgstr "文字颜色"
 msgid "The page you are looking for does not exist or has been moved."
 msgstr "你要找的页面不存在，或已经移动。"
 
-#: inc/render.php:273
+#: inc/render.php:274
 msgid "This site"
 msgstr "本站"
 

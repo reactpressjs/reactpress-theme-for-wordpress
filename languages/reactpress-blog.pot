@@ -14,7 +14,7 @@ msgstr ""
 "X-Domain: reactpress-blog\n"
 
 #. translators: %s: site title
-#: inc/render.php:272
+#: inc/render.php:273
 msgid "%s — Powered by WordPress"
 msgstr ""
 
@@ -23,12 +23,12 @@ msgstr ""
 msgid "%s ago"
 msgstr ""
 
-#: inc/render.php:282
-#: inc/render.php:304
+#: inc/render.php:283
+#: inc/render.php:305
 msgid "About"
 msgstr ""
 
-#: inc/render.php:234
+#: inc/render.php:235
 msgid "All"
 msgstr ""
 
@@ -44,11 +44,11 @@ msgstr ""
 msgid "Background color"
 msgstr ""
 
-#: inc/render.php:230
+#: inc/render.php:231
 msgid "Categories"
 msgstr ""
 
-#: inc/render.php:104
+#: inc/render.php:105
 msgid "Close search"
 msgstr ""
 
@@ -60,8 +60,8 @@ msgstr ""
 msgid "Comment posted."
 msgstr ""
 
-#: inc/render.php:494
-#: inc/render.php:713
+#: inc/render.php:495
+#: inc/render.php:714
 msgid "Comments"
 msgstr ""
 
@@ -82,7 +82,7 @@ msgid "Footer / About HTML"
 msgstr ""
 
 #: inc/render.php:41
-#: inc/render.php:347
+#: inc/render.php:348
 msgid "GitHub"
 msgstr ""
 
@@ -111,7 +111,7 @@ msgid "Load more"
 msgstr ""
 
 #: inc/enqueue.php:89
-#: inc/render.php:637
+#: inc/render.php:638
 msgid "Loading more…"
 msgstr ""
 
@@ -119,18 +119,18 @@ msgstr ""
 msgid "Login"
 msgstr ""
 
-#: inc/render.php:587
-#: inc/render.php:603
+#: inc/render.php:588
+#: inc/render.php:604
 msgid "Next Page"
 msgstr ""
 
 #: inc/enqueue.php:83
-#: inc/render.php:183
+#: inc/render.php:184
 msgid "Next slide"
 msgstr ""
 
 #: inc/enqueue.php:91
-#: inc/render.php:641
+#: inc/render.php:642
 msgid "No more posts"
 msgstr ""
 
@@ -139,12 +139,12 @@ msgstr ""
 msgid "No posts found."
 msgstr ""
 
-#: inc/render.php:142
-#: inc/render.php:402
+#: inc/render.php:143
+#: inc/render.php:403
 msgid "No posts yet."
 msgstr ""
 
-#: inc/render.php:468
+#: inc/render.php:469
 msgid "No tags yet."
 msgstr ""
 
@@ -156,7 +156,7 @@ msgstr ""
 msgid "Posting…"
 msgstr ""
 
-#: inc/render.php:593
+#: inc/render.php:594
 msgid "Posts"
 msgstr ""
 
@@ -164,13 +164,13 @@ msgstr ""
 msgid "Posts loaded per page"
 msgstr ""
 
-#: inc/render.php:586
-#: inc/render.php:602
+#: inc/render.php:587
+#: inc/render.php:603
 msgid "Previous Page"
 msgstr ""
 
 #: inc/enqueue.php:82
-#: inc/render.php:180
+#: inc/render.php:181
 msgid "Previous slide"
 msgstr ""
 
@@ -191,12 +191,12 @@ msgstr ""
 msgid "ReactPress Blog"
 msgstr ""
 
-#: inc/render.php:150
-#: inc/render.php:186
+#: inc/render.php:151
+#: inc/render.php:187
 msgid "Recommended readings"
 msgstr ""
 
-#: inc/render.php:381
+#: inc/render.php:382
 msgid "Recommended Readings"
 msgstr ""
 
@@ -204,13 +204,13 @@ msgstr ""
 msgid "Register"
 msgstr ""
 
-#: inc/render.php:340
+#: inc/render.php:341
 msgid "RSS Feed"
 msgstr ""
 
 #: inc/enqueue.php:86
 #: inc/render.php:29
-#: inc/render.php:103
+#: inc/render.php:104
 msgid "Search"
 msgstr ""
 
@@ -218,7 +218,7 @@ msgstr ""
 msgid "Search articles…"
 msgstr ""
 
-#: inc/render.php:109
+#: inc/render.php:110
 msgid "Search for:"
 msgstr ""
 
@@ -238,11 +238,11 @@ msgstr ""
 msgid "Sidebar width (rem)"
 msgstr ""
 
-#: inc/render.php:188
+#: inc/render.php:189
 msgid "Slide %1$d of %2$d"
 msgstr ""
 
-#: inc/render.php:122
+#: inc/render.php:123
 msgid "Submit search"
 msgstr ""
 
@@ -262,8 +262,8 @@ msgstr ""
 msgid "Switch to light theme"
 msgstr ""
 
-#: inc/render.php:435
-#: inc/render.php:449
+#: inc/render.php:436
+#: inc/render.php:450
 msgid "Tags"
 msgstr ""
 
@@ -275,7 +275,7 @@ msgstr ""
 msgid "The page you are looking for does not exist or has been moved."
 msgstr ""
 
-#: inc/render.php:273
+#: inc/render.php:274
 msgid "This site"
 msgstr ""
 
