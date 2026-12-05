@@ -160,7 +160,7 @@ ReactPress Blog is distributed under the terms of the GNU GPL v2 or later.
 The ReactPress name, logo, and related branding used in this theme are owned by
 the theme author (ReactPress / FECommunity) and are included here with that
 owner's permission. This theme is an official companion to the ReactPress
-project at https://www.reactpress.cc/ and https://github.com/reactpressjs/reactpress-for-wordpress.
+project at https://www.reactpress.cc/ and https://github.com/reactpressjs/reactpress-theme-for-wordpress.
 
 This theme ships no bundled third-party fonts or icon libraries.
 
