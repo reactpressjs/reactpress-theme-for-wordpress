@@ -60,7 +60,50 @@ A clean two-column Full Site Editing (FSE) theme aligned with the [ReactPress Th
 4. Optional: select the **Dark** style variation under Styles.
 5. Optional: Appearance → Customize → **ReactPress Blog** for colors, infinite scroll, and feed settings.
 
+## Customize ReactPress Blog
+
+ReactPress Blog includes a Customizer panel for adjusting the theme's colors, header identity options, post feed behavior, and sidebar width.
+
+### Open the Customizer
+
+1. Log in to your WordPress dashboard.
+2. Go to **Appearance → Customize**.
+3. Open the **ReactPress Blog** panel.
+4. Select **Publish** after making your changes to save them.
+
+### Header & Identity
+
+Open **ReactPress Blog → Header & Identity** to configure:
+
+- **GitHub URL:** Enter a valid GitHub profile or project URL to show a GitHub icon in the site header. Leave the field empty to hide the icon.
+- **Show Login / Register buttons:** Enable or disable the Login and Register buttons in the header.
+- **Footer / About HTML:** Add content to display in the About area of the footer and sidebar. If left empty, the theme uses the site tagline or its fallback.
+
+### Colors
+
+Open **ReactPress Blog → Colors** to customize the theme palette:
+
+- **Primary color:** Default: `#f44336`.
+- **Primary button color:** Default: `#c62828`.
+- **Background color:** Default: `#e7eaee`.
+- **Surface (card) color:** Default: `#ffffff`.
+- **Text color:** Default: `#1a1a1a`.
+- **Link color:** Default: `#4299e1`.
+
+Use each color control to choose a color. The theme accepts HEX color values.
+
+### Layout & Feed
+
+Open **ReactPress Blog → Layout & Feed** to adjust the post feed and sidebar:
+
+- **Infinite scroll (load more on scroll):** When enabled, more posts load as visitors scroll. When disabled, the theme displays classic pagination instead. This option is enabled by default.
+- **Posts loaded per page:** Sets how many posts are loaded at a time in the home and archive feeds, including infinite scroll. Enter a whole number from **1 to 50**. The default follows the WordPress **Settings → Reading → Blog pages show at most** value (10 if that option is unavailable).
+- **Sidebar width (rem):** Sets the sidebar width in rem units. Enter a value from **14 to 28**. The default is **18 rem**.
+
+After changing your settings, check the preview and select **Publish** to apply them.
+
 ## Package an update
+
 
 ```bash
 bash pack.sh
