@@ -1,0 +1,114 @@
+name: Theme CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: theme-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Packaging sanity checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build package and run pack.sh checks
+        run: bash pack.sh
+
+      - name: Verify required files in the archive
+        run: |
+          archive="dist/reactpress-blog.zip"
+          listing="$(unzip -Z1 "$archive")"
+          for file in \
+            style.css \
+            theme.json \
+            readme.txt \
+            screenshot.png \
+            templates/index.html \
+            inc/setup.php; do
+            if ! grep -Fxq "reactpress-blog/$file" <<<"$listing"; then
+              echo "ERROR: $archive is missing $file" >&2
+              exit 1
+            fi
+          done
+          if grep -Eq '(^|/)\.github/|\.sh$|(^|/)SUBMIT\.md$|(^|/)\.gitignore$|(^|/)\.wp-env(\.json|/)' <<<"$listing"; then
+            echo "ERROR: development files leaked into $archive" >&2
+            grep -E '(^|/)\.github/|\.sh$|(^|/)SUBMIT\.md$|(^|/)\.gitignore$|(^|/)\.wp-env(\.json|/)' <<<"$listing" || true
+            exit 1
+          fi
+
+      - name: Upload packaged theme
+        uses: actions/upload-artifact@v4
+        with:
+          name: reactpress-blog
+          path: dist/reactpress-blog.zip
+          if-no-files-found: error
+
+  theme-check:
+    name: WordPress Theme Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build package for Theme Check
+        run: bash pack.sh
+
+      - name: Extract packaged theme
+        run: |
+          rm -rf .ci-theme
+          mkdir -p .ci-theme
+          unzip -q dist/reactpress-blog.zip -d .ci-theme
+          test -f .ci-theme/reactpress-blog/style.css
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install @wordpress/env
+        run: npm install --global @wordpress/env
+
+      - name: Configure WordPress environment
+        run: |
+          cat > .wp-env.json <<'EOF'
+          {
+            "mappings": {
+              "wp-content/themes/reactpress-blog": "./.ci-theme/reactpress-blog"
+            }
+          }
+          EOF
+
+      - name: Start WordPress environment
+        run: |
+          wp-env start
+          wp-env run cli wp core install \
+            --url=http://localhost:8888 \
+            --title="Theme Check" \
+            --admin_user=admin \
+            --admin_password=password \
+            --admin_email=admin@example.com \
+            --skip-email
+
+      - name: Install and activate Theme Check
+        run: |
+          wp-env run cli wp plugin install \
+            https://github.com/WordPress/theme-check/archive/refs/heads/master.zip \
+            --activate
+
+      - name: Run Theme Check
+        run: |
+          wp-env run cli wp theme activate reactpress-blog
+          wp-env run cli wp theme-check run reactpress-blog
+
+      - name: Stop WordPress environment
+        if: always()
+        continue-on-error: true
+        run: wp-env stop
