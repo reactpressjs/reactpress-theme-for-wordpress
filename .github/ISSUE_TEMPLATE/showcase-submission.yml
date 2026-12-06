@@ -1,0 +1,65 @@
+name: "Showcase Submission"
+description: "Submit your site built with ReactPress for a chance to be featured in the official Showcase."
+title: "[Showcase] "
+labels: ["showcase"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Are you using ReactPress? Share your site for a chance to be featured in the [ReactPress Showcase](https://www.reactpress.cc/).
+        By submitting, you agree that we may publicly display the site name, URL, description, and screenshot provided below. Submissions are reviewed on a rolling basis and are not guaranteed to be featured.
+  - type: input
+    id: site-name
+    attributes:
+      label: "Site name"
+      description: "The name you would like shown in the Showcase."
+      placeholder: "Example Blog"
+    validations:
+      required: true
+  - type: input
+    id: site-url
+    attributes:
+      label: "Site URL"
+      description: "Please provide the full URL of a publicly accessible site."
+      placeholder: "https://example.com"
+    validations:
+      required: true
+  - type: textarea
+    id: site-description
+    attributes:
+      label: "About this site"
+      description: "Briefly describe what your site is about and what makes it special."
+      placeholder: "A tech blog about frontend development and WordPress, built with ReactPress."
+    validations:
+      required: true
+  - type: textarea
+    id: reactpress-usage
+    attributes:
+      label: "How do you use ReactPress?"
+      description: "For example, which ReactPress features, themes, or plugins you use."
+      placeholder: "ReactPress as the CMS, paired with the ReactPress Blog theme."
+    validations:
+      required: true
+  - type: input
+    id: screenshot
+    attributes:
+      label: "Screenshot URL (optional)"
+      description: "You can also upload an image directly in the issue, or paste an image link here."
+      placeholder: "https://example.com/screenshot.png"
+    validations:
+      required: false
+  - type: checkboxes
+    id: submission-confirmation
+    attributes:
+      label: "Confirmation"
+      options:
+        - label: "I confirm that this site is publicly accessible and agree to let ReactPress feature the information above in the official Showcase."
+          required: true
+  - type: input
+    id: contact
+    attributes:
+      label: "Contact (optional)"
+      description: "Email or social account if we need to reach you during review."
+      placeholder: "hello@example.com"
+    validations:
+      required: false
