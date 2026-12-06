@@ -2,7 +2,7 @@
 
 ## Automated checks
 
-Pull requests run `.github/workflows/theme-ci.yml`:
+Pushes to `main` and pull requests run `.github/workflows/theme-ci.yml`:
 
 - **WordPress Theme Check** against the packaged theme in a WordPress environment.
 - **Packaging sanity checks** via `bash pack.sh`, including required files and no dev-file leakage.
@@ -11,7 +11,7 @@ Both checks must pass before merging.
 
 ## Before upload
 
-1. Run Theme Check in a local WordPress install with this theme active (CI runs the same check on every pull request).
+1. Run Theme Check in a local WordPress install with this theme active (CI runs the same check on pushes to `main` and pull requests).
 2. Import [Theme Unit Test](https://codex.wordpress.org/Theme_Unit_Test) content and smoke-test:
    - Home, single, page, category, tag, search, 404
    - Comments (confirm a single comment form on singles)
