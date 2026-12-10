@@ -5,7 +5,7 @@
 Pushes to `main` and pull requests run `.github/workflows/theme-ci.yml`:
 
 - **WordPress Theme Check** against the packaged theme in a WordPress environment.
-- **Packaging sanity checks** via `bash pack.sh`, including required files and no dev-file leakage.
+- **Packaging sanity checks** via `bash pack.sh`, including required files, translation catalogs, and no dev-file leakage.
 
 Both checks must pass before merging.
 
@@ -25,7 +25,7 @@ Both checks must pass before merging.
 bash pack.sh
 ```
 
-4. `pack.sh` confirms `dist/reactpress-blog.zip` has `reactpress-blog/` as its root and contains `style.css`, `theme.json`, `templates/index.html`, `readme.txt`, `screenshot.png`, and `inc/`. It also fails if CI/docs/dev files leak into the archive.
+4. `pack.sh` confirms `dist/reactpress-blog.zip` has `reactpress-blog/` as its root and contains `style.css`, `theme.json`, `templates/index.html`, `readme.txt`, `screenshot.png`, and `inc/`. It also requires a non-empty, locale-named `.mo` for every bundled `.po` and checks the archive contains those files, including `languages/vi.mo` and `languages/zh_CN.mo`. Recompile catalogs before packaging changes to their matching `.po` files. The build fails if CI/docs/dev files leak into the archive.
 
 ## Upload
 
