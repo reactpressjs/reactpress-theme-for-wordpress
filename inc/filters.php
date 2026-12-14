@@ -219,7 +219,7 @@ function reactpress_blog_featured_image_fallback( $block_content, $block, $insta
 add_filter( 'render_block', 'reactpress_blog_featured_image_fallback', 15, 3 );
 
 /**
- * Force search blocks to span full container width.
+ * Style search forms and force full width only on opt-in blocks.
  *
  * @since 1.3.2
  * @param string $block_content Rendered HTML.
@@ -230,6 +230,9 @@ function reactpress_blog_full_width_search( $block_content, $block ) {
 	if ( empty( $block['blockName'] ) || 'core/search' !== $block['blockName'] || ! $block_content ) {
 		return $block_content;
 	}
+
+	$class_name       = $block['attrs']['className'] ?? '';
+	$force_full_width = is_string( $class_name ) && preg_match( '/(?:^|\s)rp-search-form(?:\s|$)/', $class_name );
 
 	if ( false === strpos( $block_content, 'wp-block-search' ) ) {
 		return $block_content;
@@ -243,6 +246,17 @@ function reactpress_blog_full_width_search( $block_content, $block ) {
 			1
 		);
 	}
+
+	if ( ! $force_full_width ) {
+		return $block_content;
+	}
+
+	$block_content = preg_replace(
+		'/class=("|\')([^"\']*\bwp-block-search\b[^"\']*)\1/',
+		'class=$1$2 rp-search-form--full-width$1',
+		$block_content,
+		1
+	);
 
 	$block_content = preg_replace_callback(
 		'/<((?:form|div)\b[^>]*\bwp-block-search\b[^>]*)>/i',

@@ -2362,13 +2362,17 @@ body.dark .rp-comments {
 	height: 1.25rem;
 }
 
+.rp-search-form--full-width,
+.rp-search-form--full-width .wp-block-search__inside-wrapper {
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
 .rp-search-form,
 .wp-block-search.rp-search-form,
 .rp-page-header .wp-block-search,
 .rp-404 .wp-block-search {
 	display: block !important;
-	width: 100% !important;
-	max-width: 100% !important;
 	margin-top: 0.75rem;
 	box-sizing: border-box !important;
 }
@@ -2380,8 +2384,6 @@ body.dark .rp-comments {
 	display: flex !important;
 	align-items: stretch;
 	gap: 0;
-	width: 100% !important;
-	max-width: 100% !important;
 	min-height: 2.75rem;
 	padding: 0 !important;
 	border: 1px solid var(--rp-border) !important;
