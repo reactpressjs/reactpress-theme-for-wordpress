@@ -53,6 +53,8 @@ function reactpress_blog_setup() {
 }
 add_action( 'after_setup_theme', 'reactpress_blog_setup' );
 
+const REACTPRESS_BLOG_EMPTY_SEARCH_RULE = '^search/?$';
+
 /**
  * Allow bare /search and /search/ to load the search template.
  *
@@ -63,7 +65,7 @@ add_action( 'after_setup_theme', 'reactpress_blog_setup' );
  * @return void
  */
 function reactpress_blog_register_empty_search_rewrite() {
-	add_rewrite_rule( '^search/?$', 'index.php?s=', 'top' );
+	add_rewrite_rule( REACTPRESS_BLOG_EMPTY_SEARCH_RULE, 'index.php?s=', 'top' );
 }
 add_action( 'init', 'reactpress_blog_register_empty_search_rewrite' );
 
@@ -90,22 +92,35 @@ function reactpress_blog_maybe_flush_search_rewrite() {
 add_action( 'init', 'reactpress_blog_maybe_flush_search_rewrite', 99 );
 
 /**
- * Fallback: map a missing "search" page request to an empty search query.
+ * Prefer published content at /search/ over the theme's empty search.
  *
- * Covers the window before rewrite rules are flushed, and installs where
- * pretty-permalink matching still resolves /search as a pagename.
+ * Handle both the top rewrite rule and the slug WordPress resolves before
+ * the rules have been flushed. Explicit searches such as /?s= stay searches.
  *
  * @since 1.3.3
  * @param array $query_vars Request query vars.
  * @return array
  */
 function reactpress_blog_empty_search_request( $query_vars ) {
-	if ( isset( $query_vars['s'] ) ) {
-		return $query_vars;
-	}
+	global $wp;
 
-	$slug = '';
-	if ( ! empty( $query_vars['pagename'] ) ) {
+	$slug        = '';
+	$search_page = '';
+	if ( isset( $query_vars['s'] ) ) {
+		if ( '' === $query_vars['s'] && REACTPRESS_BLOG_EMPTY_SEARCH_RULE === ( $wp->matched_rule ?? '' ) ) {
+			$slug = 'search';
+		} elseif (
+			! isset( $_GET['s'] ) && ! isset( $_POST['s'] ) &&
+			preg_match( '~^search/([1-9][0-9]*)/?$~D', $wp->request ?? '', $matches ) &&
+			$matches[1] === $query_vars['s']
+		) {
+			// WordPress can match a numbered Page URL as a search term.
+			$slug        = 'search';
+			$search_page = $matches[1];
+		} else {
+			return $query_vars;
+		}
+	} elseif ( ! empty( $query_vars['pagename'] ) ) {
 		$slug = (string) $query_vars['pagename'];
 	} elseif ( ! empty( $query_vars['name'] ) && empty( $query_vars['post_type'] ) ) {
 		$slug = (string) $query_vars['name'];
@@ -115,13 +130,39 @@ function reactpress_blog_empty_search_request( $query_vars ) {
 		return $query_vars;
 	}
 
-	// Respect an actual Page with slug "search" if one exists.
-	if ( get_page_by_path( 'search' ) ) {
+	$types = get_post_types( array( 'public' => true ), 'objects' );
+	$posts = get_posts(
+		array(
+			'name'             => 'search',
+			'post_type'        => '' === $search_page ? array_keys( array_filter( $types, 'is_post_type_viewable' ) ) : 'page',
+			'post_status'      => 'publish',
+			'post_parent'      => 0,
+			'numberposts'      => 1,
+			'suppress_filters' => false,
+		)
+	);
+
+	if ( '' !== $search_page ) {
+		if ( ! $posts || false === strpos( $posts[0]->post_content, '<!--nextpage-->' ) ) {
+			return $query_vars;
+		}
+		$query_vars['page'] = $search_page;
+	}
+
+	unset( $query_vars['pagename'], $query_vars['name'], $query_vars['error'] );
+	if ( $posts ) {
+		unset( $query_vars['s'] );
+		if ( 'page' === $posts[0]->post_type ) {
+			$query_vars['page_id'] = $posts[0]->ID;
+		} else {
+			$query_vars['p']         = $posts[0]->ID;
+			$query_vars['post_type'] = $posts[0]->post_type;
+		}
 		return $query_vars;
 	}
 
+	unset( $query_vars['page'], $query_vars['paged'] );
 	$query_vars['s'] = '';
-	unset( $query_vars['pagename'], $query_vars['page'], $query_vars['name'], $query_vars['error'] );
 
 	return $query_vars;
 }
